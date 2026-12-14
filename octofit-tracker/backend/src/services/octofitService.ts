@@ -16,6 +16,9 @@ export async function listActivities() {
 export async function createActivity(input: unknown) {
   if (!input || typeof input !== 'object') throw httpError('Invalid activity', 400);
   const { userId, teamId, type, minutes } = input as Record<string, unknown>;
+  if (userId === undefined || teamId === undefined || type === undefined || minutes === undefined) {
+    throw httpError('userId, teamId, type, and positive minutes are required', 400);
+  }
   if (!isObjectId(userId) || !isObjectId(teamId)) throw httpError('Valid userId and teamId are required', 400);
   if (typeof type !== 'string' || type.trim() === '' || typeof minutes !== 'number' || !Number.isFinite(minutes) || minutes < 1) {
     throw httpError('Type and positive minutes are required', 400);
